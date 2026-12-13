@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>REFILL NEPAL 💧</title>
+  <meta name="description" content="Find water. Share updates. Help protect our springs.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💧%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <a href="#home" class="brand">💧 Refill Nepal</a>
+    <nav>
+      <a href="#map-section">Map</a>
+      <a href="#report" data-report>Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="story" id="home">
+      <div class="stage">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="hud" aria-hidden="true"></div>
+        <div class="slide on">
+          <h1>Every drop<br><em>matters.</em></h1>
+          <p>Refill Nepal. Find water, share updates, protect our springs.</p>
+          <div class="actions"><a class="btn primary" href="#map-section">Explore Map</a><a class="btn ghost" href="#report" data-report>Report a Problem</a></div>
+        </div>
+        <div class="slide"><h2>Born in the<br><em>Himalaya.</em></h2><p>Snow, forest and rain feed the springs that hill villages drink from.</p></div>
+        <div class="slide"><h2>You are the<br><em>lookout.</em></h2><p>See a dry tap or dirty water? Report it from your phone.</p><div class="actions"><a class="btn primary" href="#report" data-report>Report now</a></div></div>
+      </div>
+    </section>
+
+    <div class="band">
+    <section class="section" id="map-section">
+      <h2>Water Map</h2>
+      <p class="sub">Tap a dot to see its status and safety information.</p>
+      <div class="card">
+        <div class="toolbar">
+          <ul class="legend">
+            <li><i class="dot flowing"></i>Flowing</li>
+            <li><i class="dot not_flowing"></i>Not flowing</li>
+            <li><i class="dot seasonal"></i>Seasonal</li>
+            <li><i class="dot unknown"></i>Unknown</li>
+          </ul>
+          <button class="btn primary" id="nearest-btn" type="button">📍 Find Nearest Water Source</button>
+        </div>
+        <p class="example-note">Dots with a dark dashed ring are made-up examples, not real springs.</p>
+        <div class="chips fly" role="group" aria-label="Jump to a region">
+          <button type="button" data-fly="28.3,84.1,7">All Nepal</button><button type="button" data-fly="27.69,85.34,12">Kathmandu</button><button type="button" data-fly="28.21,83.97,12">Pokhara</button><button type="button" data-fly="26.95,87.6,9">East</button><button type="button" data-fly="28.9,81.3,8">West</button><button type="button" id="tour-btn">✨ Surprise me</button>
+        </div>
+        <p class="kinds"><span style="--c:#22d3ee">Spring</span><span style="--c:#3b82f6">Tap / well</span><span style="--c:#a855f7">Landmark</span> Red, yellow and green show a known status.</p>
+        <p class="notice" id="map-message" role="status">Loading water points… the first load can take a minute.</p>
+        <div class="mapwrap"><div id="map" aria-label="Map of water sources in Nepal"></div></div>
+        <ol class="results" id="results"></ol>
+      </div>
+      <p class="fine">Water conditions change. If you are not sure, boil or filter water before drinking.</p>
+    </section>
+
+    </div>
+
+    <div class="band">
+    <section class="section" id="watch">
+      <h2>Water Watch</h2>
+      <p class="sub">Live picture of the water points loaded on your map.</p>
+      <div class="stats">
+        <div class="stat tilt"><span>Mapped water points</span><b id="s-total">0</b><small>From map data and checks</small><i aria-hidden="true">📍</i></div>
+        <div class="stat tilt risk"><span>Need attention</span><b id="s-risk">0</b><small>Seasonal or not flowing</small><i aria-hidden="true">⚠️</i></div>
+        <div class="stat tilt"><span>Households relying</span><b id="s-homes">—</b><small>Where the community recorded it</small><i aria-hidden="true">🏠</i></div>
+        <div class="stat tilt ok"><span>Community checked</span><b id="s-checked">0</b><small>Visited and confirmed</small><i aria-hidden="true">✅</i></div>
+      </div>
+      <div class="chips" role="group" aria-label="Filter water points">
+        <button type="button" data-filter="all" aria-pressed="true">All points</button>
+        <button type="button" data-filter="flowing" aria-pressed="false">Flowing</button>
+        <button type="button" data-filter="seasonal" aria-pressed="false">Seasonal</button>
+        <button type="button" data-filter="not_flowing" aria-pressed="false">Dry</button>
+        <button type="button" data-filter="unknown" aria-pressed="false">Unchecked</button>
+      </div>
+      <div class="card list">
+        <div class="list-head"><strong>Water points near the map centre or you</strong><span class="pill" id="s-count"></span></div>
+        <ul id="points"></ul>
+      </div>
+    </section>
+    </div>
+
+    <div class="band">
+    <section class="section" id="health">
+      <h2>Water Point Health</h2>
+      <p class="sub" id="h-name">Tap a water point on the map or in a list to see its record.</p>
+      <p class="notice" id="h-note">Nothing selected yet.</p>
+      <p class="sub"><button class="btn soft" id="h-demo" type="button">Show a sample record</button></p>
+      <div class="health" id="h-body" hidden>
+        <div class="card"><strong>Dry-season flow, litres per minute</strong><div class="columns" id="columns"></div></div>
+        <div class="card"><div class="ring" id="ring"><b id="score"></b><small>out of 100</small></div><div id="parts"></div><small>A simple guide, not a water safety test.</small></div>
+      </div>
+    </section>
+    </div>
+
+    <div class="band alt">
+    <section class="section narrow" id="report">
+      <h2>Report a Problem</h2>
+      <p class="sub">Your report is sent through WhatsApp. We ask for your location to show where the problem is.</p>
+      <form class="card form" id="report-form" novalidate>
+        <label for="name">Your name <small>(optional)</small></label>
+        <input id="name" autocomplete="name" maxlength="80">
+
+        <fieldset class="plain" id="type">
+          <legend>What kind of problem?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="type" value="Spring dried up"><span><b aria-hidden="true">🏜️</b>Spring dried up</span></label>
+            <label class="choice"><input type="radio" name="type" value="Low water flow"><span><b aria-hidden="true">💧</b>Low water flow</span></label>
+            <label class="choice"><input type="radio" name="type" value="Water safety concern"><span><b aria-hidden="true">⚠️</b>Water safety concern</span></label>
+            <label class="choice"><input type="radio" name="type" value="Other"><span><b aria-hidden="true">✏️</b>Other</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Location</legend>
+          <p class="notice" id="gps-message" role="status">Your GPS location has not been added yet.</p>
+          <button class="btn soft" id="gps-btn" type="button">📍 Use my current location</button>
+          <label for="place">Place name or landmark <small>(needed if there is no GPS)</small></label>
+          <input id="place" maxlength="150" placeholder="e.g. ward number, village, near the school">
+          <details id="coords">
+            <summary>Edit GPS numbers</summary>
+            <div class="row">
+              <div><label for="lat">Latitude</label><input id="lat" inputmode="decimal" placeholder="27.700000"></div>
+              <div><label for="lng">Longitude</label><input id="lng" inputmode="decimal" placeholder="85.300000"></div>
+            </div>
+            <small>Change these if the problem is somewhere else.</small>
+          </details>
+        </fieldset>
+
+        <label for="description">What is the problem?</label>
+        <textarea id="description" rows="4" maxlength="800" required></textarea>
+
+        <span class="label">Photo <small>(optional)</small></span>
+        <div class="drop">
+          <input id="photo" type="file" accept="image/*" aria-label="Add a photo">
+          <div id="drop-empty"><b aria-hidden="true">📸</b><strong>Tap to add a photo</strong><small>or drag it here</small></div>
+          <img id="preview" alt="Selected photo preview" hidden>
+          <p id="file-name" hidden></p>
+        </div>
+        <button class="link" id="remove-photo" type="button" hidden>Remove photo</button>
+        <small>Your photo is saved online and its link is added to your WhatsApp message.</small>
+
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <button class="btn primary wide" type="submit">Submit Report</button>
+
+        <div class="sent" id="after-submit" hidden>
+          <strong>One more step: press Send in WhatsApp.</strong>
+          <p>Your report is <b>not sent</b> until you do.</p>
+          <a class="btn soft" id="wa-link" target="_blank" rel="noopener">Open WhatsApp again</a>
+          <p id="photo-note" hidden></p>
+        </div>
+      </form>
+    </section>
+    </div>
+  </main>
+
+  <button class="btn primary near-fab" id="near-fab" type="button">📍 Near me</button>
+
+  <nav class="tabs" aria-label="App">
+    <a href="#home"><span aria-hidden="true">🏠</span>Home</a>
+    <a href="#map-section"><span aria-hidden="true">🗺️</span>Map</a>
+    <a href="#watch"><span aria-hidden="true">📊</span>Watch</a>
+    <a href="#report" data-report><span aria-hidden="true">📝</span>Report</a>
+  </nav>
+
+  <footer>
+    <strong>💧 Refill Nepal</strong>
+    <p>"Protecting our springs, one report at a time."</p>
+    <p>Contact: <a href="https://wa.me/{{ number }}" target="_blank" rel="noopener">WhatsApp +977 974-4497864</a></p>
+  </footer>
+
+  <script>window.WHATSAPP_NUMBER = {{ number|tojson }}; window.PHOTO_STORAGE = {{ photos|tojson }};</script>
+  <script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+  {% if google_key %}
+  <script src="https://maps.googleapis.com/maps/api/js?key={{ google_key|urlencode }}"></script>
+  <script src="{{ url_for('static', filename='vendor/leaflet/googlemutant.js') }}"></script>
+  {% endif %}
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/photo-upload.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/fx.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/scene.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/health.js') }}"></script>
+</body>
+</html>

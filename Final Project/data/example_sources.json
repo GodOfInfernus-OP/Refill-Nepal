@@ -1,0 +1,200 @@
+[
+  {
+    "id": "example/1",
+    "name": "Example spring, Dhulikhel area",
+    "kind": "Example",
+    "lat": 27.6221,
+    "lng": 85.5428,
+    "status": "flowing",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 5.0,
+      "2023": 4.8,
+      "2024": 4.6,
+      "2025": 4.4,
+      "2026": 4.2
+    },
+    "ntu": 4,
+    "households": 30
+  },
+  {
+    "id": "example/2",
+    "name": "Example spring, Pokhara area",
+    "kind": "Example",
+    "lat": 28.2096,
+    "lng": 83.9856,
+    "status": "seasonal",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 6.3,
+      "2023": 5.9,
+      "2024": 5.5,
+      "2025": 5.2,
+      "2026": 4.8
+    },
+    "ntu": 5,
+    "households": 42
+  },
+  {
+    "id": "example/3",
+    "name": "Example spring, Tansen area",
+    "kind": "Example",
+    "lat": 27.8673,
+    "lng": 83.5467,
+    "status": "not_flowing",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 7.6,
+      "2023": 7.0,
+      "2024": 6.4,
+      "2025": 5.8,
+      "2026": 5.2
+    },
+    "ntu": 6,
+    "households": 54
+  },
+  {
+    "id": "example/4",
+    "name": "Example spring, Godawari area",
+    "kind": "Example",
+    "lat": 27.5963,
+    "lng": 85.379,
+    "status": "flowing",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 8.9,
+      "2023": 8.0,
+      "2024": 7.1,
+      "2025": 6.2,
+      "2026": 5.3
+    },
+    "ntu": 7,
+    "households": 66
+  },
+  {
+    "id": "example/5",
+    "name": "Example spring, Bandipur area",
+    "kind": "Example",
+    "lat": 27.9379,
+    "lng": 84.4067,
+    "status": "unknown",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 10.2,
+      "2023": 9.8,
+      "2024": 9.4,
+      "2025": 9.0,
+      "2026": 8.6
+    },
+    "ntu": 8,
+    "households": 78
+  },
+  {
+    "id": "example/6",
+    "name": "Example spring, Dhankuta area",
+    "kind": "Example",
+    "lat": 26.9833,
+    "lng": 87.3333,
+    "status": "seasonal",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 11.5,
+      "2023": 10.8,
+      "2024": 10.1,
+      "2025": 9.4,
+      "2026": 8.7
+    },
+    "ntu": 9,
+    "households": 90
+  },
+  {
+    "id": "example/7",
+    "name": "Example spring, Ilam area",
+    "kind": "Example",
+    "lat": 26.9094,
+    "lng": 87.9282,
+    "status": "flowing",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 12.8,
+      "2023": 11.8,
+      "2024": 10.8,
+      "2025": 9.7,
+      "2026": 8.7
+    },
+    "ntu": 10,
+    "households": 102
+  },
+  {
+    "id": "example/8",
+    "name": "Example spring, Surkhet area",
+    "kind": "Example",
+    "lat": 28.6019,
+    "lng": 81.6339,
+    "status": "not_flowing",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 14.1,
+      "2023": 12.7,
+      "2024": 11.3,
+      "2025": 9.9,
+      "2026": 8.5
+    },
+    "ntu": 11,
+    "households": 114
+  },
+  {
+    "id": "example/9",
+    "name": "Example spring, Dadeldhura area",
+    "kind": "Example",
+    "lat": 29.2986,
+    "lng": 80.5806,
+    "status": "unknown",
+    "safety": "unverified",
+    "safety_note": "Made-up example. Do not use it to find drinking water.",
+    "checked": null,
+    "origin": "Example",
+    "example": true,
+    "history": {
+      "2022": 15.4,
+      "2023": 14.8,
+      "2024": 14.2,
+      "2025": 13.6,
+      "2026": 12.9
+    },
+    "ntu": 12,
+    "households": 126
+  }
+]
